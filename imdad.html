@@ -1,0 +1,923 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Roshan Mustaqbil Foundation</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f8f5;
+            color: #333;
+        }
+
+        header {
+            background: #14532d;
+            color: white;
+            padding: 15px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand h2 {
+            font-size: 22px;
+        }
+
+        .brand small {
+            color: #bbf7d0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #facc15;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #052e16, #16a34a);
+            padding: 100px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 750px;
+            margin: 0 auto 30px;
+            font-size: 19px;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #eab308;
+            color: #14532d;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #facc15;
+            transform: translateY(-3px);
+        }
+
+        section {
+            padding: 60px 7%;
+            text-align: center;
+        }
+
+        section h2 {
+            font-size: 32px;
+            color: #14532d;
+            margin-bottom: 25px;
+        }
+
+        section p {
+            line-height: 1.8;
+        }
+
+        .about-text {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #00000012;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .emoji {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #14532d;
+            margin-bottom: 12px;
+        }
+
+        #about {
+            background: white;
+        }
+
+        #impact {
+            background: #14532d;
+            color: white;
+        }
+
+        #impact h2 {
+            color: white;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .stat {
+            background: #ffffff15;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .stat h3 {
+            color: #facc15;
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        #donate {
+            background: #dcfce7;
+        }
+
+        form {
+            max-width: 600px;
+            margin: 25px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: left;
+            box-shadow: 0 5px 20px #00000012;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #14532d;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #86efac;
+        }
+
+        form .btn {
+            width: 100%;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        #message {
+            color: #15803d;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 14px;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        th {
+            background: #14532d;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f0fdf4;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #991b1b;
+        }
+
+        .search-box {
+            max-width: 400px;
+            margin: auto;
+        }
+
+        footer {
+            background: #052e16;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            line-height: 2;
+        }
+
+        @media (max-width: 600px) {
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                text-align: center;
+                line-height: 2.5;
+            }
+
+            section {
+                padding: 40px 5%;
+            }
+
+            form {
+                padding: 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Foundation Logo and Navigation -->
+
+    <header>
+
+        <div class="brand">
+
+            <svg width="65" height="65" viewBox="0 0 100 100">
+
+                <circle cx="50" cy="50" r="48" fill="white"/>
+
+                <circle cx="50" cy="20" r="9" fill="#eab308"/>
+
+                <path d="M50 43 Q28 15 17 38 Q5 58 50 85 Q95 58 83 38 Q72 15 50 43"
+                      fill="#15803d"/>
+
+                <path d="M50 53 Q32 40 18 46 L18 70 Q34 65 50 82 Q66 65 82 70 L82 46 Q68 40 50 53Z"
+                      fill="white"
+                      stroke="#14532d"
+                      stroke-width="2"/>
+
+                <path d="M50 53 L50 82"
+                      stroke="#14532d"
+                      stroke-width="2"/>
+
+            </svg>
+
+            <div>
+                <h2>Roshan Mustaqbil</h2>
+                <small>FOUNDATION</small>
+            </div>
+
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#work">Our Work</a>
+            <a href="#impact">Impact</a>
+            <a href="#donate">Donate</a>
+            <a href="#records">Records</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+    <!-- Home Section -->
+
+    <div class="hero" id="home">
+
+        <h1>Every Child Deserves a Bright Future</h1>
+
+        <p>
+            Together, we can support underprivileged children
+            by providing education, books, school supplies,
+            clothing and opportunities for a better future.
+        </p>
+
+        <a href="#donate" class="btn">Support a Child</a>
+
+    </div>
+
+    <!-- About Section -->
+
+    <section id="about">
+
+        <h2>About Our Foundation</h2>
+
+        <p class="about-text">
+            Roshan Mustaqbil Foundation is a student-led
+            social welfare project dedicated to supporting
+            children from low-income families. Our mission
+            is to promote equal educational opportunities,
+            collect essential school supplies and encourage
+            responsible citizens to contribute to society.
+        </p>
+
+    </section>
+
+    <!-- Our Work Section -->
+
+    <section id="work">
+
+        <h2>How We Help Children</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="emoji">📚</div>
+                <h3>Books & Stationery</h3>
+                <p>
+                    Collecting books, notebooks, pencils
+                    and other learning materials.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="emoji">🎒</div>
+                <h3>School Bags</h3>
+                <p>
+                    Helping children access essential
+                    school bags and educational supplies.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="emoji">🎓</div>
+                <h3>Free Education</h3>
+                <p>
+                    Encouraging volunteer teaching and
+                    free learning opportunities.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="emoji">👕</div>
+                <h3>Clothing Support</h3>
+                <p>
+                    Collecting suitable clothes and
+                    school uniforms for children.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="emoji">🍎</div>
+                <h3>Food Support</h3>
+                <p>
+                    Encouraging food support for
+                    children and their families.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="emoji">🤝</div>
+                <h3>Financial Support</h3>
+                <p>
+                    Promoting supervised contributions
+                    towards children's educational needs.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Live Donation Statistics -->
+
+    <section id="impact">
+
+        <h2>Our Contribution Records</h2>
+
+        <div class="stats">
+
+            <div class="stat">
+                <h3 id="totalDonors">0</h3>
+                <p>Donation Records</p>
+            </div>
+
+            <div class="stat">
+                <h3 id="totalMoney">Rs. 0</h3>
+                <p>Recorded Financial Support</p>
+            </div>
+
+            <div class="stat">
+                <h3 id="totalItems">0</h3>
+                <p>Items Donated</p>
+            </div>
+
+            <div class="stat">
+                <h3 id="totalHours">0</h3>
+                <p>Teaching Hours</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Donation Registration Form -->
+
+    <section id="donate">
+
+        <h2>Make a Difference</h2>
+
+        <p>Record your contribution to support children.</p>
+
+        <form id="donationForm">
+
+            <p class="note">
+                Educational project: use sample names for
+                demonstration. This form records contributions
+                locally and does not collect online payments.
+            </p>
+
+            <label for="donorName">Donor Name</label>
+
+            <input type="text"
+                   id="donorName"
+                   placeholder="Enter donor name"
+                   required>
+
+            <label for="donationType">Type of Help</label>
+
+            <select id="donationType" required>
+
+                <option value="">Select donation type</option>
+                <option value="Money">Money Donation</option>
+                <option value="Books">Books</option>
+                <option value="School Bags">School Bags</option>
+                <option value="Stationery">Stationery</option>
+                <option value="Clothes">Clothes / Uniforms</option>
+                <option value="Food">Food Packages</option>
+                <option value="Teaching">Volunteer Teaching</option>
+                <option value="Other">Other Support</option>
+
+            </select>
+
+            <label for="amount" id="amountLabel">
+                Amount / Quantity
+            </label>
+
+            <input type="number"
+                   id="amount"
+                   min="1"
+                   step="1"
+                   placeholder="Enter amount or quantity"
+                   required>
+
+            <label for="donationDate">Donation Date</label>
+
+            <input type="date"
+                   id="donationDate"
+                   required>
+
+            <label for="details">Contribution Details</label>
+
+            <textarea id="details"
+                      rows="4"
+                      placeholder="Describe the help provided"></textarea>
+
+            <button type="submit" class="btn">
+                Add Donation Record
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+
+    </section>
+
+    <!-- Donation Records -->
+
+    <section id="records">
+
+        <h2>Donation Records</h2>
+
+        <p>
+            View and manage contributions recorded
+            for the foundation.
+        </p>
+
+        <div class="search-box">
+
+            <input type="text"
+                   id="search"
+                   placeholder="Search donor name or donation type...">
+
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Donor Name</th>
+                        <th>Help Type</th>
+                        <th>Amount / Quantity</th>
+                        <th>Date</th>
+                        <th>Details</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="donationList"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- Civic Responsibility -->
+
+    <section style="background:white;">
+
+        <h2>Our Civic Responsibility</h2>
+
+        <p class="about-text">
+            Education is a fundamental right of every child.
+            As responsible citizens, we should promote equality,
+            help disadvantaged communities and participate
+            in social welfare activities. This project
+            encourages empathy, cooperation, volunteerism
+            and active citizenship.
+        </p>
+
+    </section>
+
+    <!-- Contact Section -->
+
+    <section id="contact">
+
+        <h2>Contact Our Foundation</h2>
+
+        <p>📍 Islamabad, Pakistan</p>
+
+        <p>Student Civic Education Project</p>
+
+        <p>Working towards a brighter future for every child.</p>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <h3>Roshan Mustaqbil Foundation</h3>
+
+        <p>Education • Humanity • Equality</p>
+
+        <p>© 2026 | Student Civics Project</p>
+
+    </footer>
+
+    <!-- JavaScript -->
+
+    <script>
+
+        let donations = JSON.parse(
+            localStorage.getItem("roshanDonations") || "[]"
+        );
+
+        const form = document.getElementById("donationForm");
+
+        const donationType = document.getElementById("donationType");
+
+        const amountLabel = document.getElementById("amountLabel");
+
+        const amountInput = document.getElementById("amount");
+
+        function setToday() {
+
+            let today = new Date();
+
+            let year = today.getFullYear();
+
+            let month = String(today.getMonth() + 1).padStart(2, "0");
+
+            let day = String(today.getDate()).padStart(2, "0");
+
+            document.getElementById("donationDate").value =
+                year + "-" + month + "-" + day;
+
+        }
+
+        setToday();
+
+        // Change amount label according to donation type
+
+        donationType.addEventListener("change", function() {
+
+            if (this.value === "Money") {
+
+                amountLabel.textContent = "Donation Amount (PKR)";
+
+                amountInput.placeholder = "Enter amount in rupees";
+
+            } else if (this.value === "Teaching") {
+
+                amountLabel.textContent = "Teaching Hours";
+
+                amountInput.placeholder = "Enter number of hours";
+
+            } else {
+
+                amountLabel.textContent = "Quantity of Items";
+
+                amountInput.placeholder = "Enter number of items";
+
+            }
+
+        });
+
+        // Save donation records
+
+        function saveDonations() {
+
+            localStorage.setItem(
+                "roshanDonations",
+                JSON.stringify(donations)
+            );
+
+        }
+
+        // Display donation records
+
+        function showDonations() {
+
+            let table = document.getElementById("donationList");
+
+            let search = document.getElementById("search")
+                         .value.toLowerCase();
+
+            table.innerHTML = "";
+
+            let visibleRecords = 0;
+
+            donations.forEach(function(d, index) {
+
+                if (
+                    !d.name.toLowerCase().includes(search) &&
+                    !d.type.toLowerCase().includes(search)
+                ) {
+                    return;
+                }
+
+                visibleRecords++;
+
+                let row = table.insertRow();
+
+                let displayAmount;
+
+                if (d.type === "Money") {
+
+                    displayAmount = "Rs. " + d.amount.toLocaleString();
+
+                } else if (d.type === "Teaching") {
+
+                    displayAmount = d.amount + " Hours";
+
+                } else {
+
+                    displayAmount = d.amount + " Items";
+
+                }
+
+                let values = [
+                    visibleRecords,
+                    d.name,
+                    d.type,
+                    displayAmount,
+                    d.date,
+                    d.details
+                ];
+
+                values.forEach(function(value) {
+
+                    row.insertCell().textContent = value;
+
+                });
+
+                let actionCell = row.insertCell();
+
+                let deleteButton = document.createElement("button");
+
+                deleteButton.textContent = "Delete";
+
+                deleteButton.className = "delete-btn";
+
+                deleteButton.onclick = function() {
+
+                    deleteDonation(index);
+
+                };
+
+                actionCell.appendChild(deleteButton);
+
+            });
+
+            if (visibleRecords === 0) {
+
+                let row = table.insertRow();
+
+                let cell = row.insertCell();
+
+                cell.colSpan = 7;
+
+                cell.textContent = "No donation records found.";
+
+            }
+
+            updateStats();
+
+        }
+
+        // Add new donation
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let donation = {
+
+                name: document.getElementById("donorName").value.trim(),
+
+                type: donationType.value,
+
+                amount: Number(amountInput.value),
+
+                date: document.getElementById("donationDate").value,
+
+                details: document.getElementById("details").value
+
+            };
+
+            if (!donation.name || donation.amount < 1) {
+
+                alert("Please enter valid contribution details.");
+
+                return;
+
+            }
+
+            donations.push(donation);
+
+            saveDonations();
+
+            showDonations();
+
+            document.getElementById("message").textContent =
+                "Thank you! Donation record added successfully.";
+
+            form.reset();
+
+            setToday();
+
+            amountLabel.textContent = "Amount / Quantity";
+
+            amountInput.placeholder = "Enter amount or quantity";
+
+        });
+
+        // Update statistics
+
+        function updateStats() {
+
+            let money = 0;
+
+            let items = 0;
+
+            let hours = 0;
+
+            donations.forEach(function(d) {
+
+                if (d.type === "Money") {
+
+                    money += d.amount;
+
+                } else if (d.type === "Teaching") {
+
+                    hours += d.amount;
+
+                } else {
+
+                    items += d.amount;
+
+                }
+
+            });
+
+            document.getElementById("totalDonors")
+            .textContent = donations.length;
+
+            document.getElementById("totalMoney")
+            .textContent = "Rs. " + money.toLocaleString();
+
+            document.getElementById("totalItems")
+            .textContent = items;
+
+            document.getElementById("totalHours")
+            .textContent = hours;
+
+        }
+
+        // Delete donation
+
+        function deleteDonation(index) {
+
+            if (confirm("Are you sure you want to delete this record?")) {
+
+                donations.splice(index, 1);
+
+                saveDonations();
+
+                showDonations();
+
+            }
+
+        }
+
+        // Search donation records
+
+        document.getElementById("search")
+        .addEventListener("input", showDonations);
+
+        showDonations();
+
+    </script>
+
+</body>
+</html>
